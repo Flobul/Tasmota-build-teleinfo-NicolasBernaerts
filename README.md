@@ -1,19 +1,17 @@
-# Tasmota Teleinfo build with BLE
+# Tasmota Teleinfo build for LilyGo T-Display-S3
 
 This repository builds the latest sources from
 [`NicolasBernaerts/tasmota`](https://github.com/NicolasBernaerts/tasmota/tree/master/teleinfo)
-for an ESP32-S3 with 16 MB flash, with BLE support enabled.
+for the LilyGo T-Display-S3 (ESP32-S3, 16 MB flash and 8 MB PSRAM), with
+Tasmota's SPI and universal display drivers enabled.
 
-The GitHub Actions workflow targets Tasmota 15.2.0, the core version currently
-used by Nicolas Bernaerts' published sources and binaries. The Teleinfo
-extension has its own version number (currently 15.5 beta). Its `master` branch
-is cloned for every build, so the Teleinfo sources and reported extension
-version are not duplicated or pinned in this repository.
-
-The 16 MB layout reserves 3 MB for the Teleinfo + BLE application and 12 MB
-for LittleFS. A serial factory flash is required when switching from a device
-using a different partition layout.
+Nicolas Bernaerts' current Teleinfo sources are version 16.0 and require
+Tasmota 16.0.0. The workflow clones the upstream `master` branch on each build,
+then builds the `esp32s3-16M` board profile and publishes the firmware.
+Its partition table reserves 3 MB for the application and 12 MB for LittleFS.
+A serial factory flash is required when switching from a different partition
+layout.
 
 Run **Teleinfo Extension Compilation** from the Actions tab to compile and
-publish the firmware. A different compatible Tasmota version can be selected
-for manual builds.
+publish the firmware. The board's display is enabled in the firmware; configure
+its display GPIOs/model in Tasmota if they are not set by your device template.
