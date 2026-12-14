@@ -104,8 +104,11 @@ jobs:
         if: ${{ inputs.addFiles }}
         run: ${{ inputs.files }}
 
-      - name: Install PlatformIO Core
-        run: python -m pip install --upgrade platformio PyYAML colorama
+      - name: Install PlatformIO Core and Tasmota build dependencies
+        run: |
+          python -m pip install --upgrade platformio PyYAML
+          python -m venv --clear "$HOME/.platformio/penv"
+          "$HOME/.platformio/penv/bin/python" -m pip install --upgrade colorama
 
       - name: Compile
         working-directory: Tasmota-${{ env.TASMOTA_VERSION }}
